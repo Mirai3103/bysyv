@@ -11,6 +11,7 @@ import '../ui/features/home/views/home_screen.dart';
 import '../ui/features/news/views/news_screen.dart';
 import '../ui/features/placeholders/views/placeholder_screen.dart';
 import '../ui/features/profile/views/profile_screen.dart';
+import '../ui/features/profile/views/user_profile_screen.dart';
 import '../ui/features/search/views/search_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -80,10 +81,40 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'userProfile',
         pageBuilder: (context, state) {
           final id = state.pathParameters['userId'] ?? '';
-          return NoTransitionPage(
-            child: PlaceholderScreen(title: 'User profile $id'),
-          );
+          return NoTransitionPage(child: UserProfileScreen(userId: id));
         },
+        routes: [
+          GoRoute(
+            path: 'illusts',
+            name: 'userIllusts',
+            pageBuilder: (context, state) {
+              final id = state.pathParameters['userId'] ?? '';
+              return NoTransitionPage(
+                child: PlaceholderScreen(title: 'User illusts $id'),
+              );
+            },
+          ),
+          GoRoute(
+            path: 'manga',
+            name: 'userManga',
+            pageBuilder: (context, state) {
+              final id = state.pathParameters['userId'] ?? '';
+              return NoTransitionPage(
+                child: PlaceholderScreen(title: 'User manga $id'),
+              );
+            },
+          ),
+          GoRoute(
+            path: 'bookmarks',
+            name: 'userBookmarks',
+            pageBuilder: (context, state) {
+              final id = state.pathParameters['userId'] ?? '';
+              return NoTransitionPage(
+                child: PlaceholderScreen(title: 'User bookmarks $id'),
+              );
+            },
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

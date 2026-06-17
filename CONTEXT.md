@@ -54,6 +54,14 @@ API constants in this service define Pixiv filters/restricts/ranking modes such 
 
 - `lib/app/router.dart` starts at `/auth`, redirects authenticated users to `/home`, and redirects unauthenticated users back to auth routes.
 - Main tabs are Home, Search, News, Notifications, and Profile. News, notifications, profile, user profile, and novel detail currently route to placeholder screens.
+- **User Profile** means a public Pixiv creator profile for any Pixiv user ID, including the logged-in user's own ID when opened through the same public route. It is distinct from the logged-in account/settings Profile tab.
+- User Profile content is grouped as public preview sections: Illust works, Manga works, and public illustration Bookmarks. Each section shows up to six items in a three-column grid, hides when empty, and can lead to a fuller list view.
+- User Profile shows a Follow/Following action for other users based on the creator's follow state, but does not show that action when viewing the logged-in user's own public profile.
+- User Profile header details prioritize description, webpage, public region/gender/birth date, then concise workspace details. Extra details stay compact and may be collapsed/expanded.
+- User Profile loads profile detail, Illust preview, Manga preview, and public Bookmark preview in parallel, then shows one screen-level skeleton until all initial data completes.
+- User Profile only shows a whole-screen error when profile detail fails. Preview section failures are treated like empty sections and hidden in the first version.
+- User Profile section More actions route to `/users/:userId/illusts`, `/users/:userId/manga`, and `/users/:userId/bookmarks`; these fuller list routes can start as placeholders.
+- User Profile preview artwork thumbnails open the existing artwork detail route.
 - `lib/ui/features/home` implements a feed with filters such as recommend, ranking, original, and following.
 - `lib/ui/features/search` implements recent searches, trending tags, debounced autocomplete, tabbed search results, filters, sorting, and pagination.
 - `lib/ui/features/artwork_detail` implements artwork detail-oriented presentation and interactions.
